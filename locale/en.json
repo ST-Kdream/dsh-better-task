@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "dsh-better-task",
+    "description": "Optional, customizable task-execution patches for DSH: structured forms for task briefs and handoff feedback, plus a workspace environment handbook. The handbook is advisory by default; an index-first gate and lesson recording are separate opt-in switches."
+  }
+}
