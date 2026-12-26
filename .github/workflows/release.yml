@@ -21,7 +21,9 @@ jobs:
       - name: Verify the tagged tree
         run: npm run verify
       - name: Build the release tarball
-        run: npm pack --pack-destination dist
+        run: |
+          mkdir -p dist
+          npm pack --pack-destination dist
       - name: Publish to npm when the repository secret exists
         if: env.NPM_TOKEN != ''
         run: npm publish --access public
