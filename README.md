@@ -1,5 +1,10 @@
 # dsh-better-task
 
+[![npm](https://img.shields.io/npm/v/dsh-better-task.svg)](https://www.npmjs.com/package/dsh-better-task)
+[![GitHub Release](https://img.shields.io/github/v/release/ST-Kdream/dsh-better-task?include_prereleases)](https://github.com/ST-Kdream/dsh-better-task/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![DSH plugin topic](https://img.shields.io/badge/topic-dsh--plugin-blue.svg)](https://github.com/topics/dsh-plugin)
+
 为 DeepSeek Harness 提供**可选、可自定义的任务执行补丁**，改善输入效率和任务体验。它不替代 DSH 的任务流程，也不规定你必须怎样做任务。
 
 当前版本：**0.1.0-beta.1**
@@ -29,9 +34,58 @@
 
 也就是说，它最多帮助模型“看到”说明，不等于保证模型“学会”或“做好”。
 
-## 开始使用
+## 安装
 
-插件当前以本地 bundle 形式安装。重新从目录安装时可把 `dsh-better-task` 整个文件夹交给 DSH 的本地插件安装入口（**插件 → 添加本地插件/目录**，具体文案随 DSH 版本变化）。
+### 从 npm 安装（推荐）
+
+```powershell
+dsh plugin add dsh-better-task@0.1.0-beta.1
+```
+
+只写包名也可以解析到带 `latest` 标签的版本：
+
+```powershell
+dsh plugin add dsh-better-task
+```
+
+DSH 自带安装入口一般在 **插件 → 添加插件**，也可以用 `dsh plugin --profile <配置名> add ...` 指定配置。具体写法随 DSH 版本变化。包发布后的前 24 小时若解析不到刚发的版本，请写明确版本号。
+
+### 从 GitHub Release 安装
+
+在 [Releases](https://github.com/ST-Kdream/dsh-better-task/releases) 下载 `dsh-better-task-0.1.0-beta.1.tgz`，再用 DSH 的本地插件入口安装，或：
+
+```powershell
+dsh plugin add .\dsh-better-task-0.1.0-beta.1.tgz
+```
+
+### 直接从 GitHub 源码安装
+
+```powershell
+# 固定到某个发布标签，可复现
+dsh plugin add https://github.com/ST-Kdream/dsh-better-task/archive/refs/tags/v0.1.0-beta.1.tar.gz
+
+# 或跟踪 main
+dsh plugin add github:ST-Kdream/dsh-better-task
+```
+
+也可以克隆后把整个目录交给 DSH 的本地插件入口：
+
+```powershell
+git clone https://github.com/ST-Kdream/dsh-better-task.git
+dsh plugin add .\dsh-better-task
+```
+
+### 仅下载 npm 包内容
+
+`npm install` 可以把包下载到 Node 项目里查看或打包；要让 DSH 加载插件，请使用上面的 `dsh plugin add`：
+
+```powershell
+npm install dsh-better-task@0.1.0-beta.1
+# 或只下载 tarball，不写入依赖
+npm pack dsh-better-task@0.1.0-beta.1
+```
+
+插件本身没有需要构建的原生依赖，也没有 `postinstall`。项目自检和测试见「开发」。
 
 输入框工具栏现在有两个入口：**快捷输入**和**任务优化**。原来的环境手册移到了「任务优化」里，未来其他可选补丁也放在那里。
 
@@ -164,6 +218,7 @@ npm run version:dev
 ├─ scripts/             版本和项目自检
 ├─ assets/icon.svg      插件图标
 ├─ locale/              插件列表中的中英文元数据
+├─ .github/workflows/    CI 和 tag 发布工作流
 ├─ cordis.patch.yml     DSH bundle 插入行
 ├─ package.json
 ├─ CHANGELOG.md
@@ -176,6 +231,7 @@ npm run version:dev
 - [架构](docs/architecture.md)：补丁怎样接入 DSH、守卫的实际范围，以及草稿和接力的数据流。
 - [配置与使用](docs/configuration.md)：状态文件、目录、命令和开关。
 - [版本规则](docs/versioning.md)：公开版本和兼容范围的约定。
+- [发布流程](docs/releasing.md)：npm、GitHub Release、`dsh-plugin` topic 和 awesome-dsh-plugin 收录步骤。
 
 `docs/internal/` 是维护者本地的内部开发笔记，已被 Git 忽略，不随公开仓库发布。
 

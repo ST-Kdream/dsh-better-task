@@ -25,6 +25,7 @@ const version = manifest.version
 const PUBLIC_VERSION = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/
 
 if (manifest.name !== 'dsh-better-task') problems.push('package.json name must be dsh-better-task')
+if (manifest.private !== false) problems.push('package.json must be publishable (private: false)')
 if (typeof version !== 'string' || !PUBLIC_VERSION.test(version)) {
   problems.push('package.json version must be MAJOR.MINOR.PATCH with an optional semver prerelease suffix')
 }
@@ -35,6 +36,9 @@ if (manifest.license !== 'MIT') problems.push('package.json license must be MIT'
 if (!manifest.engines?.dsh) problems.push('package.json must declare engines.dsh')
 if (!manifest.dsh?.bundle?.patch) problems.push('package.json must declare dsh.bundle.patch')
 if (!manifest.dsh?.client) problems.push('package.json must declare dsh.client')
+if (manifest.repository?.url !== 'git+https://github.com/ST-Kdream/dsh-better-task.git') {
+  problems.push('package.json repository.url must point at the public GitHub repository')
+}
 
 for (const target of Object.values(manifest.exports ?? {})) {
   if (target.includes('*')) continue
@@ -45,7 +49,7 @@ for (const entry of manifest.files ?? []) {
   if (!(await exists(entry))) problems.push(`missing published file or directory: ${entry}`)
 }
 
-for (const required of ['README.md', 'CHANGELOG.md', 'LICENSE', 'CONTRIBUTING.md', 'docs/principles.md', 'docs/architecture.md', 'docs/configuration.md', 'docs/versioning.md']) {
+for (const required of ['README.md', 'CHANGELOG.md', 'LICENSE', 'CONTRIBUTING.md', 'docs/principles.md', 'docs/architecture.md', 'docs/configuration.md', 'docs/versioning.md', 'docs/releasing.md', '.github/workflows/ci.yml', '.github/workflows/release.yml']) {
   if (!(await exists(required))) problems.push(`missing project document: ${required}`)
 }
 
@@ -82,7 +86,7 @@ if (typeof version === 'string' && PUBLIC_VERSION.test(version)) {
 
 // Internal development metadata (including a fourth version component) must
 // stay out of all tracked, user-facing files.
-for (const file of ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'package.json', 'docs/principles.md', 'docs/architecture.md', 'docs/configuration.md', 'docs/versioning.md']) {
+for (const file of ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'package.json', 'docs/principles.md', 'docs/architecture.md', 'docs/configuration.md', 'docs/versioning.md', 'docs/releasing.md']) {
   if (!(await exists(file))) continue
   if (/\bv?\d+\.\d+\.\d+\.\d+\b/.test(await read(file))) {
     problems.push(`${file} must not contain an internal fourth version component`)

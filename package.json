@@ -1,8 +1,21 @@
 {
   "name": "dsh-better-task",
   "version": "0.1.0-beta.1",
-  "private": true,
+  "private": false,
   "description": "Optional, customizable task-execution patches for DeepSeek Harness: Quick Input forms and drafts, a context-use/conversation-relay advisor, an advisory environment handbook, a multi-workspace task center with shared material and native permission presets, and detached headless background tasks.",
+  "homepage": "https://github.com/ST-Kdream/dsh-better-task#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ST-Kdream/dsh-better-task.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ST-Kdream/dsh-better-task/issues"
+  },
+  "author": "ST-Kdream",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "keywords": [
     "deepseek-harness",
     "dsh-plugin",
@@ -29,7 +42,7 @@
     "locale",
     "assets/icon.svg",
     "cordis.patch.yml",
-    "docs",
+    "docs/*.md",
     "README.md",
     "CHANGELOG.md",
     "LICENSE"

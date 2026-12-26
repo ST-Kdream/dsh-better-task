@@ -15,6 +15,8 @@
 - 可选的完成后自动发送：任务完成结果可发到任务内指定会话；DSH 关闭期间结果保持待发送，等目标会话恢复后投递。
 - 任务服务为脱离 DSH 的本地进程，只监听回环地址；从当前 DSH 凭据服务取得模型凭据，仅保存在服务内存。
 - 任务优化入口新增「任务与后台长任务」卡片，可直接打开任务中心。
+- README 增加 npm、GitHub Release tarball、GitHub 源码三种安装方式；包元数据补齐仓库、问题跟踪、发布访问和公开 npm 配置。
+- 增加 CI 与 tag 发布工作流：测试、npm 打包、可选 npm 发布和 GitHub Release 附件；新增 `docs/releasing.md` 记录发布、topic 和 awesome-dsh-plugin 收录流程。
 
 ### 兼容性与限制
 
