@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "dsh-better-task",
-    "description": "Optional, customizable task-execution patches for DSH: structured forms for task briefs and handoff feedback, plus a workspace environment handbook. The handbook is advisory by default; an index-first gate and lesson recording are separate opt-in switches."
+    "description": "Optional, customizable task-execution patches for DSH: Quick Input forms and workspace drafts for task briefs, feedback, and relay prompts; an advisory environment handbook; and an opt-in context reminder that can lead to using an available compaction capability or creating a handoff document and Quick Input draft. The plugin supplies no compaction tool."
   }
 }

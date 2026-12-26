@@ -40,6 +40,8 @@ npm run version:dev
 
 - `tests/handbook.test.js`：设置、文档边界、索引、未复核记录和路径安全。
 - `tests/host.test.js`：用一个模拟 Host 上下文验证工具、守卫、提示片段和命令接线。
+- `tests/task-optimizer.test.js`：上下文设置、结构化/接力草稿、交接文档和提醒文本。
+- `tests/context-runtime.test.js`：阈值注入、询问拦截、提醒重置和 `save_handoff`。
 - `tests/client.test.js`：任务说明与接续反馈两种模板的文本拼接，以及状态文本解析。
 
-真实页面验证不能由这些测试替代，尤其是插槽渲染、模态框键盘行为、发送确认和工作区开关。
+真实页面验证不能由这些测试替代，尤其是插槽渲染、模态框键盘行为、发送确认、草稿读取和真实上下文注入。

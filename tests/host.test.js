@@ -5,6 +5,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { apply } from '../src/index.js'
 import { HANDBOOK_RELATIVE, readSettings } from '../src/handbook.js'
+import { readContextSettings, readDrafts } from '../src/task-optimizer.js'
 
 async function temporaryWorkspace(t) {
   const dir = await fsp.mkdtemp(path.join(os.tmpdir(), 'dsh-better-task-host-'))
@@ -20,25 +21,38 @@ function harness(cwd) {
     snapshotEvents() { return this.events },
   }
   const state = {}
+  const tools = new Map()
+  const guards = []
+  const commands = new Map()
   const ctx = {
     tools: {
-      register(tool) { state.tool = tool; return () => {} },
-      guard(fn) { state.guard = fn; return () => {} },
+      register(tool) { tools.set(tool.name, tool); state.tool = tools.get('env_handbook'); return () => {} },
+      guard(fn) { guards.push(fn); return () => {} },
+      getAll() { return [{ name: 'ask_user_question' }] },
     },
     systemPrompt: {
       section(section) { state.section = section; return () => {} },
     },
     commands: {
-      register(command) { state.command = command; return () => {} },
+      register(command) { commands.set(command.name, command); return () => {} },
     },
+    on() { return () => {} },
+    get() { return undefined },
     sessions: { get(id) { return id === session.id ? session : undefined } },
     workingDirectory: { get() { return cwd } },
     logger: { warn() {} },
   }
   apply(ctx)
-  const call = (name, args) => state.tool.execute(args, { agent: { id: session.id }, name })
-  const guard = (name, args = {}) => state.guard({ name, arguments: args, agent: { id: session.id } })
-  const command = rawInput => state.command.handler({ agent: { id: session.id }, rawInput })
+  state.commands = commands
+  const call = (name, args) => tools.get('env_handbook').execute(args, { agent: { id: session.id }, name })
+  const guard = (name, args = {}) => {
+    for (const check of guards) {
+      const result = check({ name, arguments: args, agent: { id: session.id } })
+      if (result !== undefined) return result
+    }
+    return undefined
+  }
+  const command = (rawInput, name = 'handbook') => commands.get(name).handler({ agent: { id: session.id }, rawInput })
   const nextTurn = () => session.events.push({
     type: 'turn/start',
     data: { turn: session.events.filter(event => event.type === 'turn/start').length + 1 },
@@ -71,8 +85,8 @@ test('the live tool object exposes the schema DSH expects', async (t) => {
   assert.deepEqual(h.state.tool.output.schema.required, ['ok', 'action', 'text'])
   assert.equal(typeof h.state.tool.execute, 'function')
   assert.equal(typeof h.state.tool.output.render, 'function')
-  assert.equal(typeof h.state.guard, 'function')
-  assert.equal(typeof h.state.command.handler, 'function')
+  assert.equal(h.state.commands.has('handbook'), true)
+  assert.equal(h.state.commands.has('better-task'), true)
   assert.equal(typeof h.state.section.text, 'function')
 })
 
@@ -199,4 +213,29 @@ test('the user command toggles persisted state and returns a parseable view', as
   assert.match(off.text, /记录：否/)
   assert.match(off.text, /强制预检：否/)
   assert.deepEqual(await readSettings(dir), { version: 2, enabled: false, enforce: false, capture: false })
+})
+
+test('the better-task command persists drafts and context settings from encoded payloads', async (t) => {
+  const dir = await temporaryWorkspace(t)
+  const h = harness(dir)
+  const encode = value => Buffer.from(JSON.stringify(value), 'utf8').toString('base64url')
+  const draft = {
+    id: 'draft-command-test', kind: 'structured', template: 'task',
+    state: { background: '', tasks: [{ text: '测试保存', core: true }], constraints: [], questions: [], nextSteps: [], hints: '' },
+  }
+  const saved = await h.command(`draft-save ${encode(draft)}`, 'better-task')
+  assert.equal(saved.kind, 'success')
+  assert.match(saved.text, /草稿已保存/)
+  assert.equal((await readDrafts(dir)).drafts[0].id, draft.id)
+  assert.equal((await readDrafts(dir)).drafts[0].state.tasks[0].core, true)
+
+  const context = { enabled: true, thresholdPercent: 65, mode: 'model', userChoice: 'relay' }
+  const configured = await h.command(`context-save ${encode(context)}`, 'better-task')
+  assert.equal(configured.kind, 'success')
+  assert.deepEqual(await readContextSettings(dir), { version: 1, ...context })
+
+  const deleted = await h.command(`draft-delete ${draft.id}`, 'better-task')
+  assert.equal(deleted.kind, 'success')
+  assert.equal((await readDrafts(dir)).drafts.length, 0)
+  assert.equal((await h.command('draft-save not-base64!', 'better-task')).kind, 'error')
 })

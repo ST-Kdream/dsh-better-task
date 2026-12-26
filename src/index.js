@@ -16,12 +16,19 @@ import {
   recordObservation,
   writeSettings,
 } from './handbook.js'
+import { installContextOptimizer } from './context-runtime.js'
+import {
+  deleteDraft,
+  saveDraft,
+  writeContextSettings,
+} from './task-optimizer.js'
 
 /** Services used by the Host half. The Client half is declared in client.js. */
 export const inject = ['tools', 'systemPrompt', 'sessions', 'workingDirectory', 'commands']
 
 const TOOL_NAME = 'env_handbook'
 const COMMAND_NAME = 'handbook'
+const ASK_TOOL_NAME = 'ask_user_question'
 const OUTPUT_SCHEMA = {
   type: 'object',
   additionalProperties: false,
@@ -35,6 +42,17 @@ const OUTPUT_SCHEMA = {
 
 function toolResult(action, ok, text) {
   return { ok, action, text }
+}
+
+function decodePayload(argument) {
+  if (typeof argument !== 'string' || !/^[A-Za-z0-9_-]{1,1000000}$/.test(argument)) {
+    throw new Error('The operation payload is missing or invalid.')
+  }
+  try {
+    return JSON.parse(Buffer.from(argument, 'base64url').toString('utf8'))
+  } catch {
+    throw new Error('The operation payload is not valid JSON.')
+  }
 }
 
 function currentCwd(ctx, session) {
@@ -203,7 +221,10 @@ export function apply(ctx) {
 
   ctx.tools.guard((exec) => {
     try {
-      if (exec.name === TOOL_NAME) return undefined
+      // Asking the user a clarification is not work that bypasses the
+      // handbook check, and must stay reachable so two optional patches that
+      // are both enabled can never deadlock each other.
+      if (exec.name === TOOL_NAME || exec.name === ASK_TOOL_NAME) return undefined
       const agent = exec.agent
       if (agent === undefined) return undefined
       const session = ctx.sessions.get(agent.id)
@@ -314,4 +335,43 @@ export function apply(ctx) {
       }
     },
   })
+
+  ctx.commands.register({
+    name: 'better-task',
+    description: 'dsh-better-task 的界面状态操作命令（保存草稿、保存上下文优化设置）。',
+    recordInput: false,
+    async handler(invocation) {
+      const session = ctx.sessions.get(invocation.agent.id)
+      if (session === undefined) return { kind: 'error', text: '当前会话不可用。' }
+      const cwd = currentCwd(ctx, session)
+      if (cwd === undefined) return { kind: 'error', text: '当前会话没有工作区目录。' }
+      const words = invocation.rawInput.trim().split(/\s+/).filter(Boolean)
+      const verb = words[0]
+      try {
+        if (verb === 'draft-save') {
+          const draft = await saveDraft(cwd, decodePayload(words[1]))
+          return { kind: 'success', text: `草稿已保存：${draft.title}` }
+        }
+        if (verb === 'draft-delete') {
+          if (typeof words[1] !== 'string' || !/^[A-Za-z0-9_-]{6,100}$/.test(words[1])) {
+            return { kind: 'error', text: '草稿编号无效。' }
+          }
+          const removed = await deleteDraft(cwd, words[1])
+          return removed
+            ? { kind: 'success', text: '草稿已删除。' }
+            : { kind: 'error', text: '草稿不存在，可能已在其他窗口删除。' }
+        }
+        if (verb === 'context-save') {
+          await writeContextSettings(cwd, decodePayload(words[1]))
+          return { kind: 'success', text: '上下文优化设置已保存。' }
+        }
+        return { kind: 'error', text: '未知的 dsh-better-task 操作。' }
+      } catch (error) {
+        ctx.logger?.warn?.('dsh-better-task command failed: %s', error?.message ?? String(error))
+        return { kind: 'error', text: error instanceof Error ? error.message : '操作失败。' }
+      }
+    },
+  })
+
+  installContextOptimizer(ctx)
 }

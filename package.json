@@ -2,7 +2,7 @@
   "name": "dsh-better-task",
   "version": "0.1.0",
   "private": true,
-  "description": "Optional, customizable patches for DeepSeek Harness task execution: structured composer forms for task briefs and handoffs, plus an advisory environment handbook.",
+  "description": "Optional, customizable task-execution patches for DeepSeek Harness: Quick Input forms and workspace drafts, a context-use/conversation-relay advisor, and an advisory environment handbook.",
   "keywords": [
     "deepseek-harness",
     "dsh-plugin",
