@@ -2,7 +2,7 @@
 
 ## 环境
 
-- Node.js 22 或更新（开发时使用 Node 24）。
+- Node.js 24 或更新（测试使用 Node 24 的 `--test-isolation=none`）。
 - DeepSeek Harness `0.3.0-rc.5`，用于真实页面验证。
 - 插件是纯 ESM JavaScript，没有构建步骤；不要引入浏览器端需要编译才能运行的源码。
 

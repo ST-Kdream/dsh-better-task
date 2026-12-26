@@ -29,7 +29,7 @@
   "license": "MIT",
   "engines": {
     "dsh": "^0.3.0-rc.5",
-    "node": ">=22"
+    "node": ">=24"
   },
   "exports": {
     ".": "./src/index.js",

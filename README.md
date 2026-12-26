@@ -208,7 +208,7 @@ npm run check
 npm run version:dev
 ```
 
-没有构建步骤，也没有运行时 npm 依赖。Node.js 22+ 用于测试与脚本。开发约定见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+没有构建步骤，也没有运行时 npm 依赖。Node.js 24+ 用于测试与脚本；测试使用 Node 24 的 `--test-isolation=none`。开发约定见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ```text
 .
