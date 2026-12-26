@@ -40,6 +40,8 @@
         'hub.handbook.desc': '让模型参考工作区里的环境说明；默认只是提醒，可按需开启强制预检。',
         'hub.context.title': '上下文利用与对话接力',
         'hub.context.desc': '达到设定占比时提醒模型，由模型或你决定压缩上下文，或生成交接文档和快捷输入草稿。',
+        'hub.long.title': '任务与后台长任务',
+        'hub.long.desc': '打开任务中心：管理任务里的会话、共享资料、工作区权限，并提交可脱离 DSH 运行的后台长任务。',
         'hub.open': '打开',
         'context.title': '上下文利用与对话接力',
         'context.subtitle': '达到阈值时通过上下文注入提醒；插件不会自动压缩，也不保证模型一定行动。',
@@ -67,6 +69,75 @@
         'context.thresholdError': '提醒阈值必须是 1–99 的整数。',
         'context.loading': '正在读取设置…',
         'context.footnote': '提醒只是可选辅助；模型是否压缩、是否接力取决于可用能力和模型判断。',
+        'taskNav': '任务',
+        'tasks.title': '任务',
+        'tasks.subtitle': '把多个会话、共享资料和多个工作区组织成一个任务；每个会话运行在所绑工作区的原生权限预设下。',
+        'tasks.newTitle': '新任务名称',
+        'tasks.newDescription': '这个任务要完成什么…',
+        'tasks.create': '创建任务',
+        'tasks.empty': '还没有任务。',
+        'tasks.choose': '从左侧选择一个任务，或先创建一个。',
+        'tasks.save': '保存',
+        'tasks.delete': '删除任务',
+        'tasks.deleteConfirm': '删除这个任务？会话、工作区和共享文件不会被删除。',
+        'tasks.workspaces': '工作区',
+        'tasks.addWorkspace': '添加工作区',
+        'tasks.path': '目录路径',
+        'tasks.pathPlaceholder': '例如 C:\\work\\project',
+        'tasks.chooseDir': '选择目录…',
+        'tasks.preset': '权限预设',
+        'tasks.removeItem': '移除',
+        'tasks.removeConfirm': '移除这个工作区？没有会话绑定它时才能移除。',
+        'tasks.sessions': '会话',
+        'tasks.newSession': '新建任务会话',
+        'tasks.sessionTitle': '会话标题（可选）',
+        'tasks.workspace': '所属工作区',
+        'tasks.addExisting': '加入已有会话',
+        'tasks.pickExisting': '选择会话…',
+        'tasks.open': '打开',
+        'tasks.background': '后台',
+        'tasks.removeSession': '移出任务',
+        'tasks.removeSessionConfirm': '把这个会话移出任务？不会删除会话本身。',
+        'tasks.shared': '共享资料',
+        'tasks.notes': '共享笔记',
+        'tasks.saveNotes': '保存笔记',
+        'tasks.upload': '添加文件',
+        'tasks.noFiles': '还没有共享文件。',
+        'tasks.deleteFileConfirm': '删除这个共享文件？',
+        'tasks.longTask': '后台长任务',
+        'tasks.longDesc': '由本地服务运行，DSH 关闭后仍继续，完成后可选自动发消息。任何任务都可提交，预计达到 3 小时及以上时更建议使用。',
+        'tasks.jobTitle': '后台任务名称（可选）',
+        'tasks.prompt': '任务提示',
+        'tasks.promptPlaceholder': '交给后台无界面 DSH 代理完整完成的任务…',
+        'tasks.estimate': '预计小时数',
+        'tasks.autoSend': '完成后自动发消息',
+        'tasks.targetSession': '接收结果的会话',
+        'tasks.submit': '提交后台任务',
+        'tasks.jobs': '后台任务队列',
+        'tasks.noJobs': '还没有后台任务。',
+        'tasks.showLog': '查看日志',
+        'tasks.hideLog': '收起日志',
+        'tasks.refreshLog': '刷新日志',
+        'tasks.cancel': '取消任务',
+        'tasks.cancelConfirm': '取消这个后台任务？',
+        'tasks.needPath': '请先选择或填写工作区目录。',
+        'tasks.cwdMismatch': '该会话的工作目录与所选工作区不一致，请选择匹配的工作区。',
+        'tasks.status.queued': '排队中',
+        'tasks.status.running': '运行中',
+        'tasks.status.completed': '已完成',
+        'tasks.status.failed': '失败',
+        'tasks.status.cancelled': '已取消',
+        'tasks.notice': '已更新',
+        'tasks.serviceDown': '本地任务服务暂时不可用，请稍后重试。',
+        'tasks.retry': '重试',
+        'tasks.needWorkspace': '先为任务添加工作区。',
+        'tasks.needTransport': '要新建任务会话，DSH 里至少要先有一个已有会话作为命令入口。',
+        'tasks.chooseWorkspace': '选择工作区…',
+        'tasks.chooseTarget': '选择接收会话…',
+        'tasks.riskConfirm': '这个权限预设会显著放宽沙箱或自动审批权限，确定应用到该工作区吗？',
+        'tasks.backend': '后台会话',
+        'tasks.logNote': '日志由本地服务写入。',
+        'tasks.noLog': '尚无日志。',
         'template.label': '模板',
         'template.task': '任务说明',
         'template.handoff': '接续与反馈',
@@ -174,6 +245,8 @@
         'hub.handbook.desc': 'Let the model consult workspace environment notes. Advisory by default; strict preflight is optional.',
         'hub.context.title': 'Context use and conversation relay',
         'hub.context.desc': 'Remind the model at your chosen usage level. It or you can choose to compact context or create a handoff and a Quick Input draft.',
+        'hub.long.title': 'Tasks and background jobs',
+        'hub.long.desc': 'Open the task center to manage task conversations, shared material, workspace permissions, and background long tasks that survive closing DSH.',
         'hub.open': 'Open',
         'context.title': 'Context use and conversation relay',
         'context.subtitle': 'Injects a reminder at the threshold. The plugin never compacts automatically and cannot guarantee the model acts.',
@@ -201,6 +274,75 @@
         'context.thresholdError': 'The reminder threshold must be an integer from 1 to 99.',
         'context.loading': 'Loading settings…',
         'context.footnote': 'This is optional guidance; whether compaction or relay happens depends on available capabilities and the model’s judgement.',
+        'taskNav': 'Tasks',
+        'tasks.title': 'Tasks',
+        'tasks.subtitle': 'Group several conversations, shared material, and multiple workspaces into one task. Each conversation runs under the native permission preset of its bound workspace.',
+        'tasks.newTitle': 'New task name',
+        'tasks.newDescription': 'What does this task need to accomplish?',
+        'tasks.create': 'Create task',
+        'tasks.empty': 'No tasks yet.',
+        'tasks.choose': 'Choose a task on the left, or create one first.',
+        'tasks.save': 'Save',
+        'tasks.delete': 'Delete task',
+        'tasks.deleteConfirm': 'Delete this task? Conversations, workspaces, and shared files are not deleted.',
+        'tasks.workspaces': 'Workspaces',
+        'tasks.addWorkspace': 'Add workspace',
+        'tasks.path': 'Directory path',
+        'tasks.pathPlaceholder': 'For example C:\\work\\project',
+        'tasks.chooseDir': 'Choose directory…',
+        'tasks.preset': 'Permission preset',
+        'tasks.removeItem': 'Remove',
+        'tasks.removeConfirm': 'Remove this workspace? It can only be removed when no conversation is bound to it.',
+        'tasks.sessions': 'Conversations',
+        'tasks.newSession': 'New task conversation',
+        'tasks.sessionTitle': 'Conversation title (optional)',
+        'tasks.workspace': 'Workspace',
+        'tasks.addExisting': 'Add an existing conversation',
+        'tasks.pickExisting': 'Choose a conversation…',
+        'tasks.open': 'Open',
+        'tasks.background': 'Background',
+        'tasks.removeSession': 'Remove from task',
+        'tasks.removeSessionConfirm': 'Remove this conversation from the task? The conversation itself is not deleted.',
+        'tasks.shared': 'Shared material',
+        'tasks.notes': 'Shared notes',
+        'tasks.saveNotes': 'Save notes',
+        'tasks.upload': 'Add files',
+        'tasks.noFiles': 'No shared files yet.',
+        'tasks.deleteFileConfirm': 'Delete this shared file?',
+        'tasks.longTask': 'Background long task',
+        'tasks.longDesc': 'Runs in the local service and survives closing DSH. It can optionally send a message on completion. Any task can be submitted; 3 hours and above is the suggested estimate.',
+        'tasks.jobTitle': 'Background task name (optional)',
+        'tasks.prompt': 'Task prompt',
+        'tasks.promptPlaceholder': 'The task for the headless DSH agent to finish…',
+        'tasks.estimate': 'Estimated hours',
+        'tasks.autoSend': 'Send a message on completion',
+        'tasks.targetSession': 'Conversation to notify',
+        'tasks.submit': 'Submit background task',
+        'tasks.jobs': 'Background job queue',
+        'tasks.noJobs': 'No background jobs yet.',
+        'tasks.showLog': 'Show log',
+        'tasks.hideLog': 'Hide log',
+        'tasks.refreshLog': 'Refresh log',
+        'tasks.cancel': 'Cancel job',
+        'tasks.cancelConfirm': 'Cancel this background job?',
+        'tasks.needPath': 'Choose or enter a workspace directory first.',
+        'tasks.cwdMismatch': 'That conversation’s working directory does not match the selected workspace. Choose the matching workspace.',
+        'tasks.status.queued': 'Queued',
+        'tasks.status.running': 'Running',
+        'tasks.status.completed': 'Completed',
+        'tasks.status.failed': 'Failed',
+        'tasks.status.cancelled': 'Cancelled',
+        'tasks.notice': 'Updated',
+        'tasks.serviceDown': 'The local task service is unavailable. Try again shortly.',
+        'tasks.retry': 'Retry',
+        'tasks.needWorkspace': 'Add a workspace to this task first.',
+        'tasks.needTransport': 'Creating a task conversation needs at least one existing DSH conversation to carry the command.',
+        'tasks.chooseWorkspace': 'Choose workspace…',
+        'tasks.chooseTarget': 'Choose target conversation…',
+        'tasks.riskConfirm': 'This permission preset considerably widens sandbox or automatic approval access. Apply it to this workspace?',
+        'tasks.backend': 'Background',
+        'tasks.logNote': 'The local service writes this log.',
+        'tasks.noLog': 'No log yet.',
         'template.label': 'Template',
         'template.task': 'Task brief',
         'template.handoff': 'Handoff and feedback',
@@ -440,6 +582,37 @@
         } catch {
           throw new Error('The workspace state file is not valid JSON.')
         }
+      }
+
+      async function serviceRpc(action, payload = {}) {
+        let response
+        try {
+          response = await fetch('/better-task-service/rpc', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', 'x-dsh-better-task': '1' },
+            body: JSON.stringify({ action, payload }),
+          })
+        } catch {
+          throw new Error('LOCAL_SERVICE_UNAVAILABLE')
+        }
+        let data
+        try {
+          data = await response.json()
+        } catch {
+          throw new Error('LOCAL_SERVICE_UNAVAILABLE')
+        }
+        if (!response.ok) throw new Error(data?.error || `HTTP ${response.status}`)
+        if (!data?.ok) throw new Error(data?.error || 'The local task service rejected the request.')
+        return data.result
+      }
+
+      function fileToBase64(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader()
+          reader.onerror = () => reject(new Error('Could not read the selected file.'))
+          reader.onload = () => resolve(String(reader.result).split(',')[1] || '')
+          reader.readAsDataURL(file)
+        })
       }
 
       function Icon({ kind }) {
@@ -1260,6 +1433,7 @@
         const options = [
           ['handbook', 'hub.handbook.title', 'hub.handbook.desc'],
           ['context', 'hub.context.title', 'hub.context.desc'],
+          ['tasks', 'hub.long.title', 'hub.long.desc'],
         ]
         return h(Overlay, {
           Portal, t, onClose, busy: false, title: t('hub.title'), subtitle: t('hub.subtitle'), narrow: true,
@@ -1273,6 +1447,425 @@
             h('span', { className: 'dsbt-hint' }, t(description)),
             h('span', { className: 'dsbt-hubOpen' }, `${t('hub.open')} →`)))))
         )
+      }
+
+      function TaskNavIcon({ size = 18 }) {
+        return h('svg', {
+          viewBox: '0 0 20 20', width: size, height: size, fill: 'none', stroke: 'currentColor',
+          strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true,
+        },
+        h('path', { d: 'M3 5.2h14M3 10h14M3 14.8h14' }),
+        h('path', { d: 'm5 4.4.9.9 1.8-2M5 9.2l.9.9 1.8-2M5 14l.9.9 1.8-2' }))
+      }
+
+      function friendlyTaskError(error, t) {
+        const message = error instanceof Error ? error.message : String(error)
+        return message === 'LOCAL_SERVICE_UNAVAILABLE' ? t('tasks.serviceDown') : message
+      }
+
+      function riskyPreset(value) {
+        return value === 'danger-full-access' || value === 'auto'
+      }
+
+      async function taskDetailAction(setBusy, setError, setNotice, t, action, notify) {
+        setBusy(true)
+        setError('')
+        setNotice('')
+        try {
+          const result = await action()
+          if (notify) setNotice(t('tasks.notice'))
+          return result
+        } catch (error) {
+          setError(friendlyTaskError(error, t))
+          return undefined
+        } finally {
+          setBusy(false)
+        }
+      }
+
+      function TaskDetail({ task, jobs, t, ctx, onChanged, sessionsSnapshot, liveSessionIds, presets }) {
+        const [busy, setBusy] = useState(false)
+        const [error, setError] = useState('')
+        const [notice, setNotice] = useState('')
+        const [title, setTitle] = useState(task.title)
+        const [description, setDescription] = useState(task.description || '')
+        const [shared, setShared] = useState({ notes: '', files: [] })
+        const [notes, setNotes] = useState('')
+        const [wsPath, setWsPath] = useState('')
+        const [wsName, setWsName] = useState('')
+        const [wsPreset, setWsPreset] = useState('workspace-write')
+        const [newSessionTitle, setNewSessionTitle] = useState('')
+        const [newSessionWs, setNewSessionWs] = useState(task.workspaces[0]?.id || '')
+        const [existingId, setExistingId] = useState('')
+        const [existingWs, setExistingWs] = useState(task.workspaces[0]?.id || '')
+        const [jobTitle, setJobTitle] = useState('')
+        const [jobPrompt, setJobPrompt] = useState('')
+        const [jobWs, setJobWs] = useState(task.workspaces[0]?.id || '')
+        const [estimate, setEstimate] = useState('3')
+        const [autoSend, setAutoSend] = useState(false)
+        const [targetSession, setTargetSession] = useState(task.sessions[0]?.sessionId || '')
+        const [openJob, setOpenJob] = useState(null)
+        const [jobLog, setJobLog] = useState('')
+        const [logBusy, setLogBusy] = useState(false)
+
+        const refreshShared = async () => {
+          try {
+            const snapshot = await serviceRpc('shared.get', { taskId: task.id })
+            setShared(snapshot)
+            setNotes(snapshot.notes)
+          } catch (failure) {
+            setError(friendlyTaskError(failure, t))
+          }
+        }
+        useEffect(() => { void refreshShared() }, [task.id])
+        useEffect(() => {
+          if (!task.workspaces.some(ws => ws.id === newSessionWs)) setNewSessionWs(task.workspaces[0]?.id || '')
+          if (!task.workspaces.some(ws => ws.id === existingWs)) setExistingWs(task.workspaces[0]?.id || '')
+          if (!task.workspaces.some(ws => ws.id === jobWs)) setJobWs(task.workspaces[0]?.id || '')
+          if (!task.sessions.some(item => item.sessionId === targetSession)) setTargetSession(task.sessions[0]?.sessionId || '')
+        }, [task.workspaces, task.sessions])
+
+        const loadLog = async (id) => {
+          setLogBusy(true)
+          try {
+            const result = await serviceRpc('job.log', { id })
+            setJobLog(result.text || '')
+          } catch (failure) {
+            setError(friendlyTaskError(failure, t))
+          } finally {
+            setLogBusy(false)
+          }
+        }
+        const activeJobStatus = openJob === null ? undefined : jobs.find(job => job.id === openJob)?.status
+        useEffect(() => {
+          if (openJob !== null) void loadLog(openJob)
+        }, [openJob, activeJobStatus])
+
+        const addWorkspace = async () => {
+          if (wsPath.trim() === '') { setError(t('tasks.needPath')); return }
+          if (riskyPreset(wsPreset) && !window.confirm(t('tasks.riskConfirm'))) return
+          const result = await taskDetailAction(setBusy, setError, setNotice, t, () => serviceRpc('workspace.add', {
+            taskId: task.id, path: wsPath.trim(), name: wsName.trim() || undefined, preset: wsPreset,
+          }), true)
+          if (result !== undefined) {
+            try {
+              const view = await ctx.workspaces.create({ path: result.path })
+              await serviceRpc('workspace.update', { taskId: task.id, id: result.id, dshWorkspaceId: view.workspaceId })
+            } catch (failure) {
+              setError(friendlyTaskError(failure, t))
+            }
+            setWsPath(''); setWsName(''); await onChanged()
+          }
+        }
+        const changePreset = async (ws, preset) => {
+          if (riskyPreset(preset) && !window.confirm(t('tasks.riskConfirm'))) return
+          const result = await taskDetailAction(setBusy, setError, setNotice, t, () => serviceRpc('workspace.update', {
+            taskId: task.id, id: ws.id, preset,
+          }), true)
+          if (result !== undefined) await onChanged()
+        }
+        const removeWorkspace = async (ws) => {
+          if (!window.confirm(t('tasks.removeConfirm'))) return
+          const result = await taskDetailAction(setBusy, setError, setNotice, t, () => serviceRpc('workspace.remove', { taskId: task.id, id: ws.id }), true)
+          if (result !== undefined) await onChanged()
+        }
+        const createSession = async () => {
+          if (newSessionWs === '') { setError(t('tasks.needWorkspace')); return }
+          const target = task.workspaces.find(ws => ws.id === newSessionWs)
+          if (target === undefined) { setError(t('tasks.needWorkspace')); return }
+          setBusy(true); setError(''); setNotice('')
+          try {
+            let dshWorkspaceId = target.dshWorkspaceId
+            if (typeof dshWorkspaceId !== 'string' || dshWorkspaceId === '') {
+              const view = await ctx.workspaces.create({ path: target.path })
+              dshWorkspaceId = view.workspaceId
+              await serviceRpc('workspace.update', { taskId: task.id, id: target.id, dshWorkspaceId })
+            }
+            const sessionId = await ctx.uiWorkspace.connectWorkspace(dshWorkspaceId)
+            await serviceRpc('session.add', {
+              taskId: task.id, workspaceId: target.id, sessionId,
+              title: newSessionTitle.trim() || t('tasks.newSession'), source: 'linked',
+            })
+            try { await ctx.remote.commands.execute(sessionId, `/permission ${target.preset}`, []) } catch {}
+            setNewSessionTitle('')
+            await onChanged()
+            setNotice(t('tasks.notice'))
+          } catch (failure) {
+            setError(friendlyTaskError(failure, t))
+          } finally {
+            setBusy(false)
+          }
+        }
+        const addExisting = async () => {
+          if (existingId === '' || existingWs === '') return
+          const summary = sessionsSnapshot?.byId?.[existingId]
+          const targetWorkspace = task.workspaces.find(ws => ws.id === existingWs)
+          if (typeof summary?.cwd === 'string' && targetWorkspace !== undefined
+            && summary.cwd.toLowerCase() !== targetWorkspace.path.toLowerCase()) {
+            setError(t('tasks.cwdMismatch'))
+            return
+          }
+          const titleText = summary?.title || summary?.projectionValues?.title || existingId
+          const result = await taskDetailAction(setBusy, setError, setNotice, t, () => serviceRpc('session.add', {
+            taskId: task.id, workspaceId: existingWs, sessionId: existingId, title: titleText, source: 'linked',
+          }), true)
+          if (result !== undefined) { setExistingId(''); await onChanged() }
+        }
+        const removeSession = async (sessionId) => {
+          if (!window.confirm(t('tasks.removeSessionConfirm'))) return
+          const result = await taskDetailAction(setBusy, setError, setNotice, t, () => serviceRpc('session.remove', { taskId: task.id, sessionId }), true)
+          if (result !== undefined) await onChanged()
+        }
+        const saveNotes = async () => {
+          const result = await taskDetailAction(setBusy, setError, setNotice, t, () => serviceRpc('shared.saveNotes', { taskId: task.id, notes }), true)
+          if (result !== undefined) setShared(current => ({ ...current, notes: result.notes }))
+        }
+        const uploadFiles = async (event) => {
+          const files = Array.from(event.target.files || [])
+          if (files.length === 0) return
+          const ok = await taskDetailAction(setBusy, setError, setNotice, t, async () => {
+            for (const file of files) {
+              const base64 = await fileToBase64(file)
+              await serviceRpc('shared.upload', { taskId: task.id, name: file.name, base64 })
+            }
+            return true
+          }, true)
+          event.target.value = ''
+          if (ok) await refreshShared()
+        }
+        const deleteFile = async (file) => {
+          if (!window.confirm(t('tasks.deleteFileConfirm'))) return
+          const ok = await taskDetailAction(setBusy, setError, setNotice, t, () => serviceRpc('shared.deleteFile', { taskId: task.id, path: file.path }), true)
+          if (ok) await refreshShared()
+        }
+        const submitJob = async () => {
+          if (jobWs === '' || jobPrompt.trim() === '') return
+          if (autoSend && targetSession === '') return
+          const result = await taskDetailAction(setBusy, setError, setNotice, t, () => serviceRpc('job.submit', {
+            taskId: task.id, workspaceId: jobWs, title: jobTitle.trim() || t('tasks.longTask'), prompt: jobPrompt,
+            autoSend, ...(autoSend ? { targetSessionId: targetSession } : {}),
+            estimatedHours: Number(estimate) || 3,
+          }), true)
+          if (result !== undefined) { setJobTitle(''); setJobPrompt(''); await onChanged() }
+        }
+        const cancelJob = async (job) => {
+          if (!window.confirm(t('tasks.cancelConfirm'))) return
+          const result = await taskDetailAction(setBusy, setError, setNotice, t, () => serviceRpc('job.cancel', { id: job.id }), true)
+          if (result !== undefined) await onChanged()
+        }
+
+        const removeTask = async () => {
+          if (!window.confirm(t('tasks.deleteConfirm'))) return
+          const result = await taskDetailAction(setBusy, setError, setNotice, t, () => serviceRpc('task.delete', { taskId: task.id }), false)
+          if (result !== undefined) await onChanged()
+        }
+        const options = presets.length > 0 ? presets : [
+          { value: 'read-only', name: 'Read only', description: '' },
+          { value: 'workspace-write', name: 'Workspace write', description: '' },
+          { value: 'danger-full-access', name: 'Full access', description: '' },
+        ]
+        const presetSelect = (value, onChange, ariaLabel) => h('select', {
+          className: 'dsbt-taskSelect', value, 'aria-label': ariaLabel, disabled: busy, onChange,
+        }, options.map(option => h('option', { key: option.value, value: option.value }, option.name || option.value)))
+
+        const existingChoices = (sessionsSnapshot?.ids || [])
+          .filter(id => !task.sessions.some(item => item.sessionId === id) && sessionsSnapshot?.byId?.[id]?.blank !== true)
+        return h('div', { className: 'dsbt-taskDetail' },
+          error ? h('div', { className: 'dsbt-error', role: 'alert' }, error) : null,
+          notice ? h('div', { className: 'dsbt-notice', role: 'status' }, notice) : null,
+          h('div', { className: 'dsbt-taskCard' },
+            h('div', { className: 'dsbt-taskCardHead' },
+              h('h2', { className: 'dsbt-taskDetailTitle' }, task.title),
+              h('button', { type: 'button', className: 'dsbt-button dsbt-danger', disabled: busy, onClick: () => { void removeTask() } }, t('tasks.delete'))),
+            h('label', { className: 'dsbt-label' }, t('tasks.newTitle')),
+            h('input', { className: 'dsbt-taskInput', type: 'text', value: title, disabled: busy, onChange: event => setTitle(event.target.value) }),
+            h('label', { className: 'dsbt-label' }, t('tasks.newDescription')),
+            h('textarea', { className: 'dsbt-taskTextarea', rows: 2, value: description, disabled: busy, onChange: event => setDescription(event.target.value) }),
+            h('div', null, h('button', {
+              type: 'button', className: 'dsbt-button', disabled: busy || title.trim() === '',
+              onClick: () => { void taskDetailAction(setBusy, setError, setNotice, t, () => serviceRpc('task.update', { taskId: task.id, title, description }), true).then(result => { if (result !== undefined) return onChanged() }) },
+            }, t('tasks.save')))),
+          h('div', { className: 'dsbt-taskCard' },
+            h('h3', { className: 'dsbt-taskSectionTitle' }, t('tasks.workspaces')),
+            task.workspaces.length === 0 ? h('div', { className: 'dsbt-hint' }, t('tasks.needWorkspace')) : null,
+            task.workspaces.map(ws => h('div', { className: 'dsbt-taskRow', key: ws.id },
+              h('div', { className: 'dsbt-taskRowMain' },
+                h('strong', null, ws.name),
+                h('code', { className: 'dsbt-taskPath' }, ws.path)),
+              presetSelect(ws.preset, event => { void changePreset(ws, event.target.value) }, t('tasks.preset')),
+              h('button', { type: 'button', className: 'dsbt-button dsbt-danger', disabled: busy, onClick: () => { void removeWorkspace(ws) } }, t('tasks.removeItem')))),
+            h('div', { className: 'dsbt-taskAddRow' },
+              h('input', { className: 'dsbt-taskInput dsbt-taskGrow', type: 'text', value: wsPath, disabled: busy, placeholder: t('tasks.pathPlaceholder'), onChange: event => setWsPath(event.target.value) }),
+              h('button', { type: 'button', className: 'dsbt-button', disabled: busy, onClick: () => { void ctx.uiWorkspace.pickDirectory().then(path => { if (typeof path === 'string') setWsPath(path) }).catch(error => setError(friendlyTaskError(error, t))) } }, t('tasks.chooseDir'))),
+            h('div', { className: 'dsbt-taskAddRow' },
+              h('input', { className: 'dsbt-taskInput', type: 'text', value: wsName, disabled: busy, placeholder: t('tasks.newTitle'), onChange: event => setWsName(event.target.value) }),
+              presetSelect(wsPreset, event => setWsPreset(event.target.value), t('tasks.preset')),
+              h('button', { type: 'button', className: 'dsbt-button', disabled: busy || wsPath.trim() === '', onClick: () => { void addWorkspace() } }, t('tasks.addWorkspace')))),
+          h('div', { className: 'dsbt-taskCard' },
+            h('h3', { className: 'dsbt-taskSectionTitle' }, t('tasks.sessions')),
+            task.sessions.map(item => h('div', { className: 'dsbt-taskRow', key: item.sessionId },
+              h('div', { className: 'dsbt-taskRowMain' },
+                h('strong', null, item.title),
+                h('span', { className: 'dsbt-hint' }, `${task.workspaces.find(ws => ws.id === item.workspaceId)?.name || ''}${item.source === 'long-task' ? ` · ${t('tasks.background')}` : ''}`)),
+              h('button', { type: 'button', className: 'dsbt-button', onClick: () => ctx.uiWorkspace.openSession(item.sessionId) }, t('tasks.open')),
+              h('button', { type: 'button', className: 'dsbt-button dsbt-danger', disabled: busy, onClick: () => { void removeSession(item.sessionId) } }, t('tasks.removeItem')))),
+            h('div', { className: 'dsbt-taskAddRow' },
+              h('input', { className: 'dsbt-taskInput', type: 'text', value: newSessionTitle, disabled: busy, placeholder: t('tasks.sessionTitle'), onChange: event => setNewSessionTitle(event.target.value) }),
+              h('select', { className: 'dsbt-taskSelect', value: newSessionWs, 'aria-label': t('tasks.workspace'), disabled: busy, onChange: event => setNewSessionWs(event.target.value) },
+                task.workspaces.length === 0 ? h('option', { value: '' }, t('tasks.chooseWorkspace')) : task.workspaces.map(ws => h('option', { key: ws.id, value: ws.id }, ws.name))),
+              h('button', { type: 'button', className: 'dsbt-button dsbt-primary', disabled: busy || newSessionWs === '', onClick: () => { void createSession() } }, t('tasks.newSession'))),
+            h('div', { className: 'dsbt-taskAddRow' },
+              existingChoices.length > 0
+                ? h('select', { className: 'dsbt-taskSelect dsbt-taskGrow', value: existingId, 'aria-label': t('tasks.addExisting'), disabled: busy, onChange: event => setExistingId(event.target.value) },
+                  h('option', { value: '' }, t('tasks.pickExisting')),
+                  existingChoices.map(id => h('option', { key: id, value: id }, `${sessionsSnapshot?.byId?.[id]?.title || sessionsSnapshot?.byId?.[id]?.projectionValues?.title || id}`)))
+                : h('input', { className: 'dsbt-taskInput dsbt-taskGrow', type: 'text', value: existingId, disabled: busy, placeholder: t('tasks.addExisting'), onChange: event => setExistingId(event.target.value) }),
+              h('select', { className: 'dsbt-taskSelect', value: existingWs, 'aria-label': t('tasks.workspace'), disabled: busy, onChange: event => setExistingWs(event.target.value) },
+                task.workspaces.length === 0 ? h('option', { value: '' }, t('tasks.chooseWorkspace')) : task.workspaces.map(ws => h('option', { key: ws.id, value: ws.id }, ws.name))),
+              h('button', { type: 'button', className: 'dsbt-button', disabled: busy || existingId === '' || existingWs === '', onClick: () => { void addExisting() } }, t('tasks.addExisting')))),
+          h('div', { className: 'dsbt-taskCard' },
+            h('h3', { className: 'dsbt-taskSectionTitle' }, t('tasks.shared')),
+            h('label', { className: 'dsbt-label' }, t('tasks.notes')),
+            h('textarea', { className: 'dsbt-taskTextarea', rows: 5, value: notes, disabled: busy, onChange: event => setNotes(event.target.value) }),
+            h('div', null, h('button', { type: 'button', className: 'dsbt-button', disabled: busy, onClick: () => { void saveNotes() } }, t('tasks.saveNotes'))),
+            h('div', { className: 'dsbt-taskFileList' },
+              shared.files.length === 0 ? h('div', { className: 'dsbt-hint' }, t('tasks.noFiles')) : shared.files.map(file => h('div', { className: 'dsbt-taskFileRow', key: file.path },
+                h('code', { className: 'dsbt-taskPath' }, file.path),
+                h('span', { className: 'dsbt-hint' }, `${Math.max(1, Math.round(file.bytes / 1024))} KB`),
+                h('button', { type: 'button', className: 'dsbt-button dsbt-danger', disabled: busy, onClick: () => { void deleteFile(file) } }, t('tasks.removeItem'))))),
+            h('label', { className: 'dsbt-button dsbt-taskFileLabel' }, t('tasks.upload'),
+              h('input', { type: 'file', multiple: true, disabled: busy, onChange: event => { void uploadFiles(event) } }))),
+          h('div', { className: 'dsbt-taskCard' },
+            h('h3', { className: 'dsbt-taskSectionTitle' }, t('tasks.longTask')),
+            h('div', { className: 'dsbt-hint' }, t('tasks.longDesc')),
+            h('input', { className: 'dsbt-taskInput', type: 'text', value: jobTitle, disabled: busy, placeholder: t('tasks.jobTitle'), onChange: event => setJobTitle(event.target.value) }),
+            h('textarea', { className: 'dsbt-taskTextarea', rows: 3, value: jobPrompt, disabled: busy, placeholder: t('tasks.promptPlaceholder'), onChange: event => setJobPrompt(event.target.value) }),
+            h('div', { className: 'dsbt-taskAddRow' },
+              h('select', { className: 'dsbt-taskSelect', value: jobWs, 'aria-label': t('tasks.workspace'), disabled: busy, onChange: event => setJobWs(event.target.value) },
+                task.workspaces.length === 0 ? h('option', { value: '' }, t('tasks.chooseWorkspace')) : task.workspaces.map(ws => h('option', { key: ws.id, value: ws.id }, ws.name))),
+              h('input', { className: 'dsbt-taskInput dsbt-taskHours', type: 'number', min: 0, step: 0.5, value: estimate, disabled: busy, 'aria-label': t('tasks.estimate'), onChange: event => setEstimate(event.target.value) }),
+              h('span', { className: 'dsbt-hint' }, t('tasks.estimate'))),
+            h('label', { className: 'dsbt-check' }, h('input', { type: 'checkbox', checked: autoSend, disabled: busy, onChange: event => setAutoSend(event.target.checked) }), h('span', null, t('tasks.autoSend'))),
+            autoSend ? h('select', { className: 'dsbt-taskSelect', value: targetSession, 'aria-label': t('tasks.targetSession'), disabled: busy, onChange: event => setTargetSession(event.target.value) },
+              task.sessions.length === 0 ? h('option', { value: '' }, t('tasks.chooseTarget')) : task.sessions.map(item => h('option', { key: item.sessionId, value: item.sessionId }, item.title))) : null,
+            h('div', null, h('button', { type: 'button', className: 'dsbt-button dsbt-primary', disabled: busy || jobWs === '' || jobPrompt.trim() === '', onClick: () => { void submitJob() } }, t('tasks.submit'))),
+            h('h3', { className: 'dsbt-taskSectionTitle' }, t('tasks.jobs')),
+            jobs.length === 0 ? h('div', { className: 'dsbt-hint' }, t('tasks.noJobs')) : jobs.slice().sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))).map(job => h('div', { className: 'dsbt-taskJob', key: job.id },
+              h('div', { className: 'dsbt-taskRow' },
+                h('div', { className: 'dsbt-taskRowMain' },
+                  h('strong', null, job.title),
+                  h('span', { className: 'dsbt-hint' }, `${t(`tasks.status.${job.status}`)} · ${job.id}${job.sessionId ? ` · ${job.sessionId}` : ''}`)),
+                h('button', { type: 'button', className: 'dsbt-button', onClick: () => { if (openJob === job.id) setOpenJob(null); else setOpenJob(job.id) } }, openJob === job.id ? t('tasks.hideLog') : t('tasks.showLog')),
+                ['queued', 'running'].includes(job.status) ? h('button', { type: 'button', className: 'dsbt-button dsbt-danger', disabled: busy, onClick: () => { void cancelJob(job) } }, t('tasks.cancel')) : null),
+              openJob === job.id ? h('div', { className: 'dsbt-taskLog' },
+                h('div', { className: 'dsbt-taskRow' },
+                  h('span', { className: 'dsbt-hint' }, t('tasks.logNote')),
+                  h('button', { type: 'button', className: 'dsbt-button', disabled: logBusy, onClick: () => { void loadLog(job.id) } }, t('tasks.refreshLog'))),
+                h('pre', { className: 'dsbt-taskLogBody' }, jobLog || t('tasks.noLog'))) : null))))
+      }
+
+      function TasksPage(props) {
+        const { t, pluginContext: ctx } = props
+        const sessionsSnapshot = typeof props.useSessions === 'function' ? props.useSessions(value => value) : undefined
+        const liveSessionIds = (sessionsSnapshot?.ids || []).filter(id => ctx.sessions?.binding?.(id) !== undefined)
+        const [data, setData] = useState(null)
+        const [error, setError] = useState('')
+        const [notice, setNotice] = useState('')
+        const [title, setTitle] = useState('')
+        const [description, setDescription] = useState('')
+        const [selectedId, setSelectedId] = useState(null)
+        const [busy, setBusy] = useState(false)
+        const [presets, setPresets] = useState([])
+
+        const refresh = async () => {
+          try {
+            const next = await serviceRpc('list')
+            setData(next)
+            setError('')
+            return next
+          } catch (failure) {
+            setError(friendlyTaskError(failure, t))
+            return undefined
+          }
+        }
+        const retry = () => {
+          setError('')
+          void refresh()
+        }
+        useEffect(() => {
+          let alive = true
+          const tick = async () => {
+            try {
+              const next = await serviceRpc('list')
+              if (alive) { setData(next); setError('') }
+            } catch (failure) {
+              if (alive) setError(friendlyTaskError(failure, t))
+            }
+          }
+          void tick()
+          const timer = setInterval(() => { void tick() }, 3000)
+          return () => { alive = false; clearInterval(timer) }
+        }, [])
+        useEffect(() => {
+          let alive = true
+          ctx.remote.permissionPresets.catalog().then((result) => {
+            if (alive && result?.ok && Array.isArray(result.value?.options)) setPresets(result.value.options)
+          }).catch(() => {})
+          return () => { alive = false }
+        }, [])
+        useEffect(() => {
+          if (data === null) return
+          if (selectedId !== null && data.tasks.some(task => task.id === selectedId)) return
+          setSelectedId(data.tasks[0]?.id ?? null)
+        }, [data, selectedId])
+
+        const tasks = data?.tasks || []
+        const selected = tasks.find(task => task.id === selectedId)
+        const selectedJobs = selected ? (data?.jobs || []).filter(job => job.taskId === selected.id) : []
+        const createTask = async () => {
+          if (busy || title.trim() === '') return
+          setBusy(true)
+          setError('')
+          try {
+            const task = await serviceRpc('task.create', { title, description })
+            setTitle('')
+            setDescription('')
+            await refresh()
+            setSelectedId(task.id)
+            setNotice(t('tasks.notice'))
+          } catch (failure) {
+            setError(friendlyTaskError(failure, t))
+          } finally {
+            setBusy(false)
+          }
+        }
+        return h('div', { className: 'dsbt-taskPage' },
+          h('div', { className: 'dsbt-taskHead' },
+            h('h1', { className: 'dsbt-taskPageTitle' }, t('tasks.title')),
+            h('p', { className: 'dsbt-taskSubtitle' }, t('tasks.subtitle'))),
+          error ? h('div', { className: 'dsbt-error dsbt-taskGlobalNotice', role: 'alert' }, error) : null,
+          notice ? h('div', { className: 'dsbt-notice dsbt-taskGlobalNotice', role: 'status' }, notice) : null,
+          data === null ? h('div', { className: 'dsbt-hint' }, error ? '' : t('context.loading')) : null,
+          data !== null ? h('div', { className: 'dsbt-taskLayout' },
+            h('aside', { className: 'dsbt-taskSide' },
+              h('div', { className: 'dsbt-taskCard' },
+                h('h2', { className: 'dsbt-taskSideTitle' }, t('tasks.create')),
+                h('input', { className: 'dsbt-taskInput', type: 'text', value: title, disabled: busy, placeholder: t('tasks.newTitle'), onChange: event => setTitle(event.target.value) }),
+                h('textarea', { className: 'dsbt-taskTextarea', rows: 3, value: description, disabled: busy, placeholder: t('tasks.newDescription'), onChange: event => setDescription(event.target.value) }),
+                h('button', { type: 'button', className: 'dsbt-button dsbt-primary', disabled: busy || title.trim() === '', onClick: () => { void createTask() } }, t('tasks.create'))),
+              h('div', { className: 'dsbt-taskList' },
+                tasks.length === 0 ? h('div', { className: 'dsbt-hint' }, t('tasks.empty')) : tasks.slice().sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt))).map(task => h('button', {
+                  key: task.id, type: 'button', className: task.id === selectedId ? 'dsbt-taskItem dsbt-taskItemActive' : 'dsbt-taskItem',
+                  onClick: () => { setSelectedId(task.id); setNotice('') },
+                }, h('strong', null, task.title), h('span', { className: 'dsbt-hint' }, `${task.sessions.length} · ${task.workspaces.length}`)))),
+            ),
+            h('section', { className: 'dsbt-taskDetailPane' },
+              selected === undefined
+                ? h('div', { className: 'dsbt-taskCard' }, h('div', { className: 'dsbt-hint' }, t('tasks.choose')))
+                : h(TaskDetail, {
+                  key: selected.id, task: selected, jobs: selectedJobs, t, ctx,
+                  onChanged: async () => { await refresh() }, sessionsSnapshot, liveSessionIds, presets,
+                }))) : null)
       }
 
       const CSS = `
@@ -1387,7 +1980,49 @@
 .dsbt-hubTitle{font-size:14px;font-weight:650;color:var(--dsw-alias-label-primary)}
 .dsbt-hubCard .dsbt-hint{grid-column:1/2}
 .dsbt-hubOpen{grid-column:2;grid-row:1/3;align-self:center;color:var(--dsw-alias-brand-primary);font-size:12px;font-weight:600;white-space:nowrap}
+.dsbt-taskPage{height:100%;overflow:auto;padding:24px 28px 72px;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);box-sizing:border-box}
+.dsbt-taskHead{max-width:1320px}
+.dsbt-taskPageTitle{margin:0;font-size:22px;line-height:1.35;font-weight:650}
+.dsbt-taskSubtitle{margin:6px 0 18px;color:var(--dsw-alias-label-secondary);font-size:13px;line-height:1.6}
+.dsbt-taskLayout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;max-width:1320px;align-items:start}
+.dsbt-taskSide{display:flex;flex-direction:column;gap:12px;position:sticky;top:0;max-height:calc(100vh - 80px);overflow:auto}
+.dsbt-taskCard{display:flex;flex-direction:column;gap:10px;min-width:0;padding:14px;border:1px solid var(--dsw-alias-border-l1);border-radius:12px;background:var(--dsw-alias-bg-layer-1)}
+.dsbt-taskCardHead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dsbt-taskSideTitle,.dsbt-taskDetailTitle,.dsbt-taskSectionTitle{margin:0;color:var(--dsw-alias-label-primary);font-weight:650}
+.dsbt-taskSideTitle{font-size:14px}
+.dsbt-taskDetailTitle{font-size:18px}
+.dsbt-taskSectionTitle{font-size:14px;margin-top:4px}
+.dsbt-taskPage input[type="text"],.dsbt-taskPage input[type="number"],.dsbt-taskPage textarea,.dsbt-taskPage select{font:inherit;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-2);border:1px solid var(--dsw-alias-border-l1);border-radius:9px;padding:7px 9px;line-height:1.5;outline:none;box-sizing:border-box;min-width:0}
+.dsbt-taskPage textarea{width:100%;resize:vertical}
+.dsbt-taskPage input[type="text"]:focus,.dsbt-taskPage input[type="number"]:focus,.dsbt-taskPage textarea:focus,.dsbt-taskPage select:focus{border-color:var(--dsw-alias-brand-primary)}
+.dsbt-taskInput{width:100%}
+.dsbt-taskGrow{flex:1}
+.dsbt-taskHours{width:85px;flex:none}
+.dsbt-taskSelect{max-width:220px}
+.dsbt-taskRow{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.dsbt-taskRowMain{display:flex;flex-direction:column;gap:2px;flex:1;min-width:120px}
+.dsbt-taskPath{font:11.5px/1.5 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;color:var(--dsw-alias-label-secondary);overflow-wrap:anywhere}
+.dsbt-taskAddRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dsbt-taskList{display:flex;flex-direction:column;gap:6px}
+.dsbt-taskItem{appearance:none;display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;text-align:left;padding:9px 11px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--dsw-alias-label-primary);font:inherit;cursor:pointer;box-sizing:border-box}
+.dsbt-taskItem:hover{background:var(--dsw-alias-bg-layer-2)}
+.dsbt-taskItem:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}
+.dsbt-taskItemActive{background:var(--dsw-alias-bg-layer-2);border-color:var(--dsw-alias-brand-primary)}
+.dsbt-taskItem .dsbt-hint{font-size:11px}
+.dsbt-taskDetail{display:flex;flex-direction:column;gap:12px;min-width:0}
+.dsbt-taskDetailPane{min-width:0}
+.dsbt-taskFileList,.dsbt-taskJob{display:flex;flex-direction:column;gap:8px}
+.dsbt-taskFileRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dsbt-taskFileLabel{position:relative;overflow:hidden}
+.dsbt-taskFileLabel input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+.dsbt-taskJob{border-top:1px solid var(--dsw-alias-border-l1);padding-top:10px}
+.dsbt-taskLog{display:flex;flex-direction:column;gap:8px}
+.dsbt-taskLogBody{margin:0;max-height:300px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;background:var(--dsw-alias-bg-layer-2);border:1px solid var(--dsw-alias-border-l1);border-radius:9px;padding:10px;color:var(--dsw-alias-label-primary)}
+.dsbt-danger{color:var(--dsw-alias-state-error-primary)}
+.dsbt-danger:hover:not(:disabled){background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 10%,transparent)}
+.dsbt-taskGlobalNotice{max-width:1320px}
 .dsbt-panelFootnote{font-size:11.5px;line-height:1.65;color:var(--dsw-alias-label-secondary);padding-top:12px;border-top:1px solid var(--dsw-alias-border-l1)}
+@media (max-width:900px){.dsbt-taskLayout{grid-template-columns:1fr}.dsbt-taskSide{position:static;max-height:none}}
 @media (max-width:760px){.dsbt-backdrop{padding:10px}.dsbt-grid{grid-template-columns:1fr;overflow:auto}.dsbt-form{overflow:visible}.dsbt-previewPane{border-left:0;border-top:1px solid var(--dsw-alias-border-l1);min-height:180px}.dsbt-previewBody{max-height:260px}.dsbt-header{padding:14px 16px 11px}.dsbt-form,.dsbt-panel{padding-left:16px;padding-right:16px}.dsbt-footer{padding:10px 14px}}
 @media (prefers-reduced-motion:reduce){.dsbt-switch,.dsbt-switch::after{transition:none}}
 `
@@ -1399,6 +2034,14 @@
         const style = h('style', { key: 'dsbt-style', dangerouslySetInnerHTML: { __html: CSS } })
         const openQuickInput = () => setMode('structure')
         const openTaskOptimization = () => setMode('optimize')
+        const pickOptimization = (id) => {
+          if (id === 'tasks') {
+            setMode(null)
+            props.pluginContext.layout.selectPanel('better-task')
+            return
+          }
+          setMode(id)
+        }
         return h(React.Fragment, null,
           style,
           h('div', { className: 'dsbt-toolbar', role: 'group', 'aria-label': `${t('toolbar.structure')} / ${t('toolbar.optimize')}` },
@@ -1414,7 +2057,7 @@
             ...props, Portal, onClose: (accepted) => setMode(null),
           }) : null,
           mode === 'optimize' ? h(TaskHubModal, {
-            Portal, t, onClose: () => setMode(null), onPick: setMode,
+            Portal, t, onClose: () => setMode(null), onPick: pickOptimization,
           }) : null,
           mode === 'handbook' ? h(HandbookModal, {
             ctx: props.pluginContext, sessionId: props.sessionId, Portal, t, onClose: () => setMode(null),
@@ -1428,16 +2071,31 @@
       function apply(ctx) {
         ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'dsh-better-task: locales')
         const BoundToolbar = props => h(Boundary, null, h(Toolbar, { ...props, pluginContext: ctx }))
+        const BoundTasksPage = props => h(Boundary, null,
+          h('style', { key: 'dsbt-task-style', dangerouslySetInnerHTML: { __html: CSS } }),
+          h(TasksPage, { ...props, pluginContext: ctx }))
         ctx.slots.inject('conversation.input.left', () => ctx.slots.register({
           name: 'conversation.input.left',
           id: 'dsh-better-task',
           order: 20,
           locale: NS,
         }, BoundToolbar))
+        ctx.slots.inject('main', () => ctx.slots.register({
+          name: 'main',
+          key: 'better-task',
+          locale: NS,
+        }, BoundTasksPage))
+        ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
+          name: 'sidebar.panellist',
+          id: 'better-task',
+          order: 20,
+          label: () => ctx.locale.bind(NS)('taskNav'),
+          locale: NS,
+        }, TaskNavIcon))
       }
 
       return {
-        inject: ['slots', 'remote', 'remote.commands', 'remote.workspaceFiles', 'locale'],
+        inject: ['slots', 'remote', 'remote.commands', 'remote.workspaceFiles', 'remote.permissionPresets', 'locale', 'uiWorkspace', 'sessions', 'workspaces', 'layout'],
         apply,
         __test: { formatPrompt, parseStatus },
       }

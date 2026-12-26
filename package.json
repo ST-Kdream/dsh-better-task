@@ -1,14 +1,16 @@
 {
   "name": "dsh-better-task",
-  "version": "0.1.0",
+  "version": "0.1.0-beta.1",
   "private": true,
-  "description": "Optional, customizable task-execution patches for DeepSeek Harness: Quick Input forms and workspace drafts, a context-use/conversation-relay advisor, and an advisory environment handbook.",
+  "description": "Optional, customizable task-execution patches for DeepSeek Harness: Quick Input forms and drafts, a context-use/conversation-relay advisor, an advisory environment handbook, a multi-workspace task center with shared material and native permission presets, and detached headless background tasks.",
   "keywords": [
     "deepseek-harness",
     "dsh-plugin",
     "prompt",
     "task",
-    "environment-handbook"
+    "environment-handbook",
+    "task-center",
+    "background-task"
   ],
   "type": "module",
   "license": "MIT",

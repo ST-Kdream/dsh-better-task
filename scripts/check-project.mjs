@@ -22,10 +22,11 @@ async function read(relative) {
 
 const manifest = JSON.parse(await read('package.json'))
 const version = manifest.version
+const PUBLIC_VERSION = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/
 
 if (manifest.name !== 'dsh-better-task') problems.push('package.json name must be dsh-better-task')
-if (typeof version !== 'string' || !/^\d+\.\d+\.\d+$/.test(version)) {
-  problems.push('package.json version must be MAJOR.MINOR.PATCH (three components)')
+if (typeof version !== 'string' || !PUBLIC_VERSION.test(version)) {
+  problems.push('package.json version must be MAJOR.MINOR.PATCH with an optional semver prerelease suffix')
 }
 if (manifest.dshBetterTask?.internalVersion !== undefined) {
   problems.push('internal development numbers must not live in package.json')
@@ -67,7 +68,7 @@ for (const locale of ['zh', 'en']) {
   if (!value.meta?.title || !value.meta?.description) problems.push(`${file} needs meta.title and meta.description`)
 }
 
-if (typeof version === 'string' && /^\d+\.\d+\.\d+$/.test(version)) {
+if (typeof version === 'string' && PUBLIC_VERSION.test(version)) {
   if ((await exists('README.md')) && !(await read('README.md')).includes(`当前版本：**${version}**`)) {
     problems.push(`README.md does not state the current package version ${version}`)
   }

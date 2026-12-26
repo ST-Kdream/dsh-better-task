@@ -37,8 +37,8 @@ if (args.length === 0) {
 }
 
 const manifest = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'))
-if (typeof manifest.version !== 'string' || !/^\d+\.\d+\.\d+$/.test(manifest.version)) {
-  throw new Error('package.json version must have exactly three numeric components')
+if (typeof manifest.version !== 'string' || !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/.test(manifest.version)) {
+  throw new Error('package.json version must be standard SemVer with optional prerelease suffix')
 }
 
 await mkdir(internalDir, { recursive: true })

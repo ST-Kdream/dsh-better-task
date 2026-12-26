@@ -17,6 +17,8 @@ import {
   writeSettings,
 } from './handbook.js'
 import { installContextOptimizer } from './context-runtime.js'
+import { installTaskContext } from './task-context.js'
+import { deliverPendingResults, ensureLocalService, localRpc } from './service-bridge.js'
 import {
   deleteDraft,
   saveDraft,
@@ -24,7 +26,7 @@ import {
 } from './task-optimizer.js'
 
 /** Services used by the Host half. The Client half is declared in client.js. */
-export const inject = ['tools', 'systemPrompt', 'sessions', 'workingDirectory', 'commands']
+export const inject = ['tools', 'systemPrompt', 'sessions', 'workingDirectory', 'commands', 'agents']
 
 const TOOL_NAME = 'env_handbook'
 const COMMAND_NAME = 'handbook'
@@ -374,4 +376,59 @@ export function apply(ctx) {
   })
 
   installContextOptimizer(ctx)
+  installTaskContext(ctx)
+
+  const webServer = ctx.get('webServer')
+  if (webServer !== undefined) {
+    ctx.effect(() => webServer.register({
+      kind: 'exact',
+      path: '/better-task-service/rpc',
+      // This bridge only exposes the same header-gated loopback RPC already
+      // used by the Host. A cross-site page cannot attach the custom header
+      // without a CORS preflight, which this route does not grant.
+      auth: 'anonymous',
+      async handler(request, response) {
+        const reply = (status, value) => {
+          response.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' })
+          response.end(JSON.stringify(value))
+        }
+        if (request.method !== 'POST') { reply(405, { ok: false, error: 'Method not allowed' }); return }
+        if (request.headers['x-dsh-better-task'] !== '1') { reply(403, { ok: false, error: 'Forbidden' }); return }
+        try {
+          let text = ''
+          for await (const chunk of request) text += chunk
+          const body = JSON.parse(text || '{}')
+          const result = await localRpc(body?.action, body?.payload ?? {}, 30_000)
+          reply(200, { ok: true, result })
+        } catch (error) {
+          reply(200, { ok: false, error: error instanceof Error ? error.message : String(error) })
+        }
+      },
+    }))
+  }
+
+  if (process.env.DSH_BETTER_TASK_DISABLE_SERVICE !== '1') {
+    let stopping = false
+    let polling = false
+    ctx.effect(() => () => { stopping = true })
+    const poll = async () => {
+      if (stopping || polling) return
+      polling = true
+      try {
+        await deliverPendingResults(ctx)
+      } catch {
+        // The service may be starting, stopping, or unavailable. The task page
+        // shows that state; the Host retries on the next interval.
+      } finally {
+        polling = false
+      }
+    }
+    ctx.effect(() => {
+      const timer = setInterval(() => { void poll() }, 2000)
+      return () => clearInterval(timer)
+    })
+    void ensureLocalService(ctx).then(() => poll()).catch((error) => {
+      ctx.logger?.warn?.('dsh-better-task local service unavailable: %s', error?.message ?? String(error))
+    })
+  }
 }

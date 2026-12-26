@@ -7,6 +7,8 @@ import { apply } from '../src/index.js'
 import { HANDBOOK_RELATIVE, readSettings } from '../src/handbook.js'
 import { readContextSettings, readDrafts } from '../src/task-optimizer.js'
 
+process.env.DSH_BETTER_TASK_DISABLE_SERVICE = '1'
+
 async function temporaryWorkspace(t) {
   const dir = await fsp.mkdtemp(path.join(os.tmpdir(), 'dsh-better-task-host-'))
   t.after(() => fsp.rm(dir, { recursive: true, force: true }))
@@ -31,7 +33,10 @@ function harness(cwd) {
       getAll() { return [{ name: 'ask_user_question' }] },
     },
     systemPrompt: {
-      section(section) { state.section = section; return () => {} },
+      section(section) {
+        if (section.name === 'dsh-better-task:environment-handbook') state.section = section
+        return () => {}
+      },
     },
     commands: {
       register(command) { commands.set(command.name, command); return () => {} },
