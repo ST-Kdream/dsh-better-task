@@ -45,7 +45,9 @@ npm publish --access public
 
 `NPM_TOKEN` 应是能发布 `dsh-better-task` 的 npm token，只保存在 GitHub 仓库的 Actions secret 中，不写入仓库。不要使用 `--tag next` 发布后却让 README 默认安装 `latest`；当前只有一个 beta 时可以用 `npm dist-tag add dsh-better-task@0.1.0-beta.1 latest` 让 `dsh plugin add dsh-better-task` 解析到这个版本。
 
-首次发布、npm 刚发布完的短时间可能只有占位包或 tarball 不可下载，确认 registry 的 `dist-tags.latest` 和 `dist.tarball` 都正确后再对外宣传合并收录。也可以在 GitHub Actions 中开启 npm Trusted Publishing 代替长期 token；本仓库的 workflow 只保留了 `NPM_TOKEN` 路径，启用 OIDC 时请同步调整 workflow 的权限和认证。
+首次发布是异步的，npm 会先为全新包创建 `0.0.0-stage` 临时占位，并把提交的版本放进待发布队列。**不要在这时重复 `npm publish`**：会得到 `E409 Cannot publish over previously staged version`。轮询 `https://registry.npmjs.org/dsh-better-task`，直到 `versions` 中出现真实版本、`dist-tags.latest` 指向它、`dist.tarball` 下载成功再对外宣传。0.1.0-beta.1 的首次登记约在几十秒到两分钟内完成。
+
+也可以在 GitHub Actions 中开启 npm Trusted Publishing 代替长期 token；本仓库的 workflow 只保留了 `NPM_TOKEN` 路径，启用 OIDC 时请同步调整 workflow 的权限和认证。
 
 ## 发布后核对
 
