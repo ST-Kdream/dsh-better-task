@@ -7,6 +7,7 @@
 - 增加按版本 tag 触发的发布工作流：先校验 tag、版本、最新 Release 和 `docs/release-notes.md`，再验证测试、发布 npm、生成 GitHub Release 并上传 tarball。
 - 增加覆盖式的 `docs/release-notes.md` 作为每次 GitHub Release 的唯一当前版本说明，固定使用“新增内容 / 修改与优化 / 修复问题”三节。
 - npm 发布改用 GitHub OIDC Trusted Publishing 和 provenance，不再依赖长期 `NPM_TOKEN` secret。
+- npm 发布对预发布版本显式使用 `--tag latest`，满足 npm 11 的标签要求，并让新版本继续成为默认安装版本。
 
 ### 变化
 

@@ -58,7 +58,7 @@ git push origin v0.1.0-beta.2
    - 该版本按 SemVer 大于最新已发布的 GitHub Release 版本（考虑预发布版本、数值型预发布标识，并忽略草稿）；不存在旧 Release 时视为可发布；
    - `docs/release-notes.md` 的 H1 是当前版本，且包含“新增内容 / 修改与优化 / 修复问题”三节和非空内容。
 2. 若不比现有最新 Release 新，gate 输出 `publish=false`，后续发布步骤跳过，不重复发布。
-3. 若通过：先运行 `npm run verify`，再用 npm 11.17 的 Trusted Publishing（GitHub OIDC，`--provenance`、`--access public`）发布到 npm。若该版本已在 npm，跳过重复发布。
+3. 若通过：先运行 `npm run verify`，再用 npm 11.17 的 Trusted Publishing（GitHub OIDC，`--provenance`、`--access public`、`--tag latest`）发布到 npm。npm 11 要求预发布版本显式指定 tag；这里使用 `latest`，让通过 gate 的版本成为默认安装版本。若该版本已在 npm，跳过重复发布。
 4. 之后用 `npm pack --pack-destination dist` 生成 tarball，并用 `docs/release-notes.md` 作为正文创建 GitHub Release。版本字符串含 `-` 时带 `--prerelease`；标题为 `dsh-better-task v<version>`，附件为 `dist/*.tgz`。
 
 发布顺序是 npm 先于 GitHub Release：只有 npm 发布成功（或该版本已存在）之后才会创建 GitHub Release，因此 GitHub Release 是本次发布完成的标志；中途 npm 失败时下一次同一 tag 重跑仍会重新评估。工作流不使用 `NPM_TOKEN` secret，也不要求 `setup-node` 写入 `registry-url` 的占位 token。
@@ -76,7 +76,7 @@ npm dist-tag ls dsh-better-task
 - 仓库 topics 保持包含 `dsh-plugin`。
 - 在一个干净的 DSH 环境中安装刚发布的版本并做一次实际操作；发布后 24 小时内安装器可能跳过新版本，这时写明确版本号。
 
-发布工作流没有使用 `--tag beta` 等频道标签；通过 gate 的版本会成为 npm 的 `latest`。如需额外频道标签，可由维护者在 npm 侧单独用 `npm dist-tag add` 维护，不能影响 `latest` 和安装说明。
+发布工作流不使用 `--tag beta` 等频道标签，而是对通过 gate 的版本显式使用 `--tag latest`，因此公开发布的版本（包括预发布版本）会成为 npm 的 `latest`。如需额外频道标签，可由维护者在 npm 侧单独用 `npm dist-tag add` 维护，不能影响 `latest` 和安装说明。
 
 全新包首次登记时 npm 可能先创建 `0.0.0-stage` 临时占位并异步生效；这是 npm 的已知行为。不要因此重复 `npm publish`，轮询 registry，直到真实版本出现、`dist.tarball` 可下载再对外宣传。
 

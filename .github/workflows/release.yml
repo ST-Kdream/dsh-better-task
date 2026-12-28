@@ -47,7 +47,7 @@ jobs:
           if npm view "dsh-better-task@${VERSION}" version >/dev/null 2>&1; then
             echo "dsh-better-task@${VERSION} is already on npm; skipping publish."
           else
-            npm publish --access public --provenance
+            npm publish --access public --provenance --tag latest
           fi
 
       - name: Build the release tarball
