@@ -7,9 +7,11 @@
 
 为 DeepSeek Harness 提供**可选、可自定义的任务执行补丁**，改善输入效率和任务体验。它不替代 DSH 的任务流程，也不规定你必须怎样做任务。
 
-当前版本：**0.1.0-beta.1**
-验证环境：DeepSeek Harness `0.3.0-rc.5`  
-许可证：[MIT](LICENSE)
+当前版本：**0.1.0-beta.2** · 验证环境：DeepSeek Harness `0.4.0-rc.1` · 许可证：[MIT](LICENSE)
+
+### DSH 兼容性
+
+`engines.dsh` 只声明最低支持版本 **`>=0.4.0-rc.1`**，不设版本上限。DSH 0.4 的兼容检查会把预发布版本也算进范围，因此 0.4.0-rc.2、0.4.0、后续 0.x 预发布版本和正式版都能直接加载，不需要每次 DSH 更新后改声明、重新发布插件。这个下限仍会拒绝过旧的 DSH 版本；兼容性由实际接口验证和运行结果决定，出现不兼容变化时由插件版本修复。
 
 ## 目前有哪些补丁
 
@@ -39,7 +41,7 @@
 ### 从 npm 安装（推荐）
 
 ```powershell
-dsh plugin add dsh-better-task@0.1.0-beta.1
+dsh plugin add dsh-better-task@0.1.0-beta.2
 ```
 
 只写包名也可以解析到带 `latest` 标签的版本：
@@ -52,17 +54,17 @@ DSH 自带安装入口一般在 **插件 → 添加插件**，也可以用 `dsh 
 
 ### 从 GitHub Release 安装
 
-在 [Releases](https://github.com/ST-Kdream/dsh-better-task/releases) 下载 `dsh-better-task-0.1.0-beta.1.tgz`，再用 DSH 的本地插件入口安装，或：
+在 [Releases](https://github.com/ST-Kdream/dsh-better-task/releases) 下载 `dsh-better-task-0.1.0-beta.2.tgz`，再用 DSH 的本地插件入口安装，或：
 
 ```powershell
-dsh plugin add .\dsh-better-task-0.1.0-beta.1.tgz
+dsh plugin add .\dsh-better-task-0.1.0-beta.2.tgz
 ```
 
 ### 直接从 GitHub 源码安装
 
 ```powershell
 # 固定到某个发布标签，可复现
-dsh plugin add https://github.com/ST-Kdream/dsh-better-task/archive/refs/tags/v0.1.0-beta.1.tar.gz
+dsh plugin add https://github.com/ST-Kdream/dsh-better-task/archive/refs/tags/v0.1.0-beta.2.tar.gz
 
 # 或跟踪 main
 dsh plugin add github:ST-Kdream/dsh-better-task
@@ -80,9 +82,9 @@ dsh plugin add .\dsh-better-task
 `npm install` 可以把包下载到 Node 项目里查看或打包；要让 DSH 加载插件，请使用上面的 `dsh plugin add`：
 
 ```powershell
-npm install dsh-better-task@0.1.0-beta.1
+npm install dsh-better-task@0.1.0-beta.2
 # 或只下载 tarball，不写入依赖
-npm pack dsh-better-task@0.1.0-beta.1
+npm pack dsh-better-task@0.1.0-beta.2
 ```
 
 插件本身没有需要构建的原生依赖，也没有 `postinstall`。项目自检和测试见「开发」。
@@ -232,6 +234,7 @@ npm run version:dev
 - [配置与使用](docs/configuration.md)：状态文件、目录、命令和开关。
 - [版本规则](docs/versioning.md)：公开版本和兼容范围的约定。
 - [发布流程](docs/releasing.md)：npm、GitHub Release、`dsh-plugin` topic 和 awesome-dsh-plugin 收录步骤。
+- [当前发布说明](docs/release-notes.md)：本次发布的更新内容；历史记录见 [CHANGELOG](CHANGELOG.md)。
 
 `docs/internal/` 是维护者本地的内部开发笔记，已被 Git 忽略，不随公开仓库发布。
 

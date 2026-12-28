@@ -557,10 +557,14 @@
         return result
       }
 
-      async function readWorkspaceJson(ctx, sessionId, relativePath, fallback) {
+      async function readWorkspaceJson(ctx, sessionId, workspaceCwd, relativePath, fallback) {
+        if (typeof workspaceCwd !== 'string' || workspaceCwd === '') {
+          throw new Error('The current working directory is unavailable.')
+        }
         let result
         try {
-          result = await ctx.remote.workspaceFiles.readBytes(sessionId, relativePath, {}, new AbortController().signal)
+          const absolutePath = `${workspaceCwd.replace(/[\\/]+$/, '')}/${relativePath.replace(/^[\\/]+/, '').replaceAll('\\', '/')}`
+          result = await ctx.remote.workspaceFiles.readBytes(sessionId, { path: absolutePath }, {}, new AbortController().signal)
         } catch (error) {
           if (/not found|ENOENT|no entry/i.test(String(error?.message ?? error))) return fallback
           throw error
@@ -877,7 +881,7 @@
         }, [hasDraft])
 
         const refreshDrafts = async () => {
-          const store = await readWorkspaceJson(ctx, props.sessionId, '.dsh/better-task/drafts.json', { version: 1, drafts: [] })
+          const store = await readWorkspaceJson(ctx, props.sessionId, props.workspaceCwd, '.dsh/better-task/drafts.json', { version: 1, drafts: [] })
           const next = Array.isArray(store.drafts) ? store.drafts : []
           setDrafts(next)
           return next
@@ -885,7 +889,7 @@
 
         useEffect(() => {
           let alive = true
-          readWorkspaceJson(ctx, props.sessionId, '.dsh/better-task/drafts.json', { version: 1, drafts: [] })
+          readWorkspaceJson(ctx, props.sessionId, props.workspaceCwd, '.dsh/better-task/drafts.json', { version: 1, drafts: [] })
             .then((store) => {
               if (alive) setDrafts(Array.isArray(store.drafts) ? store.drafts : [])
             })
@@ -1308,7 +1312,7 @@
             description ? h('span', { className: 'dsbt-hint dsbt-radioDesc' }, description) : null))
       }
 
-      function ContextOptimizerModal({ ctx, sessionId, Portal, t, onClose, useProjection }) {
+      function ContextOptimizerModal({ ctx, sessionId, workspaceCwd, Portal, t, onClose, useProjection }) {
         const pressure = useProjection('contextPressure')
         const used = pressure?.projectedTokens ?? pressure?.pressureTokens
         const percent = Number.isFinite(used) && Number.isFinite(pressure?.contextWindow) && pressure.contextWindow > 0
@@ -1321,7 +1325,7 @@
 
         useEffect(() => {
           let alive = true
-          readWorkspaceJson(ctx, sessionId, '.dsh/better-task/context.json', {}).then((raw) => {
+          readWorkspaceJson(ctx, sessionId, workspaceCwd, '.dsh/better-task/context.json', {}).then((raw) => {
             if (!alive) return
             const mode = raw?.mode === 'model' || raw?.mode === 'user' || raw?.mode === 'ask' ? raw.mode : 'ask'
             setSettings({
@@ -2030,6 +2034,11 @@
       function Toolbar(props) {
         const { t } = props
         const Portal = props.useDocumentPortal()
+        const projectedCwd = props.useProjection('workingDirectory')
+        const sessions = typeof props.useSessions === 'function' ? props.useSessions(state => state) : undefined
+        const workspaceCwd = typeof projectedCwd === 'string'
+          ? projectedCwd
+          : sessions?.byId?.[props.sessionId]?.cwd
         const [mode, setMode] = useState(null)
         const style = h('style', { key: 'dsbt-style', dangerouslySetInnerHTML: { __html: CSS } })
         const openQuickInput = () => setMode('structure')
@@ -2054,7 +2063,7 @@
               'aria-label': t('toolbar.optimize'), title: t('toolbar.optimize'), onClick: openTaskOptimization,
             }, h(Icon, { kind: 'book' }), t('toolbar.optimize'))),
           mode === 'structure' ? h(StructureModal, {
-            ...props, Portal, onClose: (accepted) => setMode(null),
+            ...props, Portal, workspaceCwd, onClose: (accepted) => setMode(null),
           }) : null,
           mode === 'optimize' ? h(TaskHubModal, {
             Portal, t, onClose: () => setMode(null), onPick: pickOptimization,
@@ -2063,7 +2072,7 @@
             ctx: props.pluginContext, sessionId: props.sessionId, Portal, t, onClose: () => setMode(null),
           }) : null,
           mode === 'context' ? h(ContextOptimizerModal, {
-            ctx: props.pluginContext, sessionId: props.sessionId, Portal, t, useProjection: props.useProjection,
+            ctx: props.pluginContext, sessionId: props.sessionId, workspaceCwd, Portal, t, useProjection: props.useProjection,
             onClose: () => setMode(null),
           }) : null)
       }
@@ -2095,7 +2104,7 @@
       }
 
       return {
-        inject: ['slots', 'remote', 'remote.commands', 'remote.workspaceFiles', 'remote.permissionPresets', 'locale', 'uiWorkspace', 'sessions', 'workspaces', 'layout'],
+        inject: ['slots', 'remote', 'remote:commands', 'remote:workspaceFiles', 'remote:permissionPresets', 'locale', 'uiWorkspace', 'sessions', 'workspaces', 'layout'],
         apply,
         __test: { formatPrompt, parseStatus },
       }

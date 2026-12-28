@@ -6,35 +6,66 @@ on:
 
 permissions:
   contents: write
+  id-token: write
+
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
 
 jobs:
   release:
     runs-on: ubuntu-latest
     env:
-      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+      NPM_CONFIG_REGISTRY: https://registry.npmjs.org/
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
-          registry-url: "https://registry.npmjs.org/"
+
+      - name: Validate tag, newest version, and current release notes
+        id: gate
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/release-gate.mjs
+
       - name: Verify the tagged tree
+        if: steps.gate.outputs.publish == 'true'
         run: npm run verify
+
+      - name: Install an npm CLI with trusted publishing support
+        if: steps.gate.outputs.publish == 'true'
+        run: npm install --global npm@11.17.0
+
+      - name: Publish to npm with GitHub OIDC trusted publishing
+        if: steps.gate.outputs.publish == 'true'
+        env:
+          VERSION: ${{ steps.gate.outputs.version }}
+        run: |
+          if npm view "dsh-better-task@${VERSION}" version >/dev/null 2>&1; then
+            echo "dsh-better-task@${VERSION} is already on npm; skipping publish."
+          else
+            npm publish --access public --provenance
+          fi
+
       - name: Build the release tarball
+        if: steps.gate.outputs.publish == 'true'
         run: |
           mkdir -p dist
           npm pack --pack-destination dist
-      - name: Publish to npm when the repository secret exists
-        if: env.NPM_TOKEN != ''
-        run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ env.NPM_TOKEN }}
-      - name: Create GitHub release and attach the tarball
+
+      - name: Create GitHub Release from docs/release-notes.md
+        if: steps.gate.outputs.publish == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          PRERELEASE: ${{ steps.gate.outputs.prerelease }}
         run: |
-          if [[ "$GITHUB_REF_NAME" == *-* ]]; then
-            gh release create "$GITHUB_REF_NAME" dist/*.tgz --verify-tag --title "dsh-better-task $GITHUB_REF_NAME" --generate-notes --prerelease
-          else
-            gh release create "$GITHUB_REF_NAME" dist/*.tgz --verify-tag --title "dsh-better-task $GITHUB_REF_NAME" --generate-notes
+          args=(release create "$GITHUB_REF_NAME" dist/*.tgz --verify-tag
+            --title "dsh-better-task $GITHUB_REF_NAME"
+            --notes-file docs/release-notes.md)
+          if [[ "$PRERELEASE" == "true" ]]; then
+            args+=(--prerelease)
           fi
+          gh "${args[@]}"

@@ -3,7 +3,7 @@
 ## 环境
 
 - Node.js 24 或更新（测试使用 Node 24 的 `--test-isolation=none`）。
-- DeepSeek Harness `0.3.0-rc.5`，用于真实页面验证。
+- DeepSeek Harness `0.4.0-rc.1`，用于真实页面验证。
 - 插件是纯 ESM JavaScript，没有构建步骤；不要引入浏览器端需要编译才能运行的源码。
 
 ## 本地检查
@@ -26,7 +26,7 @@ npm run check
 
 ## 版本
 
-公开版本遵循标准语义化版本（可带预发布后缀，如 `0.1.0-beta.1`），修改时同步更新 `package.json`、README、CHANGELOG 和公开文档。提交说明、标签和发布说明只使用这个公开版本号，不混入内部开发序号。
+公开版本遵循标准语义化版本（可带预发布后缀，如 `0.1.0-beta.2`），修改时同步更新 `package.json`、README、CHANGELOG、`docs/release-notes.md` 和公开文档。提交说明、标签和发布说明只使用这个公开版本号，不混入内部开发序号。
 
 维护者如需记录本地开发序号，使用：
 

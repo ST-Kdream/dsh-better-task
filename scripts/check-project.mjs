@@ -34,6 +34,9 @@ if (manifest.dshBetterTask?.internalVersion !== undefined) {
 }
 if (manifest.license !== 'MIT') problems.push('package.json license must be MIT')
 if (!manifest.engines?.dsh) problems.push('package.json must declare engines.dsh')
+if (typeof manifest.engines?.dsh === 'string' && !/^>=\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(manifest.engines.dsh)) {
+  problems.push('engines.dsh must be a floor-only range (for example >=0.4.0-rc.1); do not add an upper bound')
+}
 if (!manifest.dsh?.bundle?.patch) problems.push('package.json must declare dsh.bundle.patch')
 if (!manifest.dsh?.client) problems.push('package.json must declare dsh.client')
 if (manifest.repository?.url !== 'git+https://github.com/ST-Kdream/dsh-better-task.git') {
@@ -49,7 +52,7 @@ for (const entry of manifest.files ?? []) {
   if (!(await exists(entry))) problems.push(`missing published file or directory: ${entry}`)
 }
 
-for (const required of ['README.md', 'CHANGELOG.md', 'LICENSE', 'CONTRIBUTING.md', 'docs/principles.md', 'docs/architecture.md', 'docs/configuration.md', 'docs/versioning.md', 'docs/releasing.md', '.github/workflows/ci.yml', '.github/workflows/release.yml']) {
+for (const required of ['README.md', 'CHANGELOG.md', 'LICENSE', 'CONTRIBUTING.md', 'docs/principles.md', 'docs/architecture.md', 'docs/configuration.md', 'docs/versioning.md', 'docs/releasing.md', 'docs/release-notes.md', '.github/workflows/ci.yml', '.github/workflows/release.yml']) {
   if (!(await exists(required))) problems.push(`missing project document: ${required}`)
 }
 
@@ -82,11 +85,14 @@ if (typeof version === 'string' && PUBLIC_VERSION.test(version)) {
   if ((await exists('docs/versioning.md')) && !(await read('docs/versioning.md')).includes(`**${version}**`)) {
     problems.push(`docs/versioning.md does not state the current public version ${version}`)
   }
+  if ((await exists('docs/release-notes.md')) && !(await read('docs/release-notes.md')).split(/\r?\n/)[0]?.trim().startsWith(`# ${version}`)) {
+    problems.push(`docs/release-notes.md must start with the current version heading # ${version}`)
+  }
 }
 
 // Internal development metadata (including a fourth version component) must
 // stay out of all tracked, user-facing files.
-for (const file of ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'package.json', 'docs/principles.md', 'docs/architecture.md', 'docs/configuration.md', 'docs/versioning.md', 'docs/releasing.md']) {
+for (const file of ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'package.json', 'docs/principles.md', 'docs/architecture.md', 'docs/configuration.md', 'docs/versioning.md', 'docs/releasing.md', 'docs/release-notes.md']) {
   if (!(await exists(file))) continue
   if (/\bv?\d+\.\d+\.\d+\.\d+\b/.test(await read(file))) {
     problems.push(`${file} must not contain an internal fourth version component`)

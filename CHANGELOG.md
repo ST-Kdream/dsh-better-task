@@ -1,5 +1,24 @@
 # 更新记录
 
+## 0.1.0-beta.2 — 2026-12-28
+
+### 新增
+
+- 增加按版本 tag 触发的发布工作流：先校验 tag、版本、最新 Release 和 `docs/release-notes.md`，再验证测试、发布 npm、生成 GitHub Release 并上传 tarball。
+- 增加覆盖式的 `docs/release-notes.md` 作为每次 GitHub Release 的唯一当前版本说明，固定使用“新增内容 / 修改与优化 / 修复问题”三节。
+- npm 发布改用 GitHub OIDC Trusted Publishing 和 provenance，不再依赖长期 `NPM_TOKEN` secret。
+
+### 变化
+
+- 适配 DSH `0.4.0-rc.1`：Workspace Files 读取改用 `{ path: 绝对路径 }`，从工作目录投影获取当前目录，Client 关联服务注入名改为冒号形式。
+- `engines.dsh` 从有上限的 `^0.3.0-rc.5` 改为仅下限的 `>=0.4.0-rc.1`，利用 DSH 的 `includePrerelease` 匹配；未来 DSH 更新不再需要改声明和重新发布。
+- 更新 README、版本规则和架构说明中的验证环境、兼容策略与发布流程。
+
+### 修复
+
+- 修复 DSH 0.4 升级后快捷输入草稿和上下文优化设置读取失败的问题。
+- 修复旧版 DSH 版本声明范围过窄、插件在 0.4.0-rc.1 被拒绝加载的问题。
+
 ## 0.1.0-beta.1 — 2026-12-26
 
 第一个公开 beta，在 0.1.0 的快捷输入、上下文提醒和环境手册之上加入任务中心与后台长任务。
